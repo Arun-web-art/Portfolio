@@ -16,11 +16,24 @@ arun-portfolio/
 
 ## 🚀 Getting Started
 
+### Static site only
 1. **Open the Portfolio**
    - Simply open `index.html` in your web browser
    - No build process or dependencies required
 
-2. **File Organization**
+### With Formspree backend
+1. Sign up at [formspree.io](https://formspree.io)
+2. Create a new form and set the email destination to `aaron.rotvic@gmail.com`
+3. Copy your form endpoint URL (e.g., `https://formspree.io/f/abc123def`)
+4. In `js/script.js`, replace the placeholder:
+   ```javascript
+   const FORMSPREE_ENDPOINT = 'https://formspree.io/f/your-form-id';
+   ```
+   With your actual endpoint URL.
+5. Open `index.html` in your browser.
+
+### File Organization
+
    - **index.html**: Main HTML structure with all semantic markup
    - **css/styles.css**: All styling, animations, and responsive design
    - **js/script.js**: Interactive features - modals, navigation, forms

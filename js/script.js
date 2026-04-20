@@ -131,7 +131,7 @@ function sendEmail() {
   const fname = document.getElementById('fname').value.trim();
   const lname = document.getElementById('lname').value.trim();
   const email = document.getElementById('femail').value.trim();
-  const subject = document.getElementById('fsubject').value;
+  const subject = document.getElementById('fsubject').value.trim();
   const message = document.getElementById('fmessage').value.trim();
 
   if (!fname) {
@@ -143,7 +143,7 @@ function sendEmail() {
     return;
   }
   if (!subject) {
-    showToast('error', 'Missing Subject', 'Please select a subject.');
+    showToast('error', 'Missing Subject', 'Please enter a subject.');
     return;
   }
   if (!message) {
@@ -151,14 +151,38 @@ function sendEmail() {
     return;
   }
 
-  const fullName = [fname, lname].filter(Boolean).join(' ');
-  const body = message + '\n\n' + '---\nFrom: ' + fullName + '\nEmail: ' + email;
-  const mailto = 'mailto:Aaron.rotvic@gmail.com' +
-    '?subject=' + encodeURIComponent(subject) +
-    '&body=' + encodeURIComponent(body);
+  // Replace with your Formspree endpoint
+  const FORMSPREE_ENDPOINT = 'https://formspree.io/f/mojylkdv';
 
-  window.location.href = mailto;
-  showToast('success', 'Opening Mail App', 'Your message is ready to send to Arun.');
+  const payload = {
+    name: [fname, lname].filter(Boolean).join(' '),
+    email,
+    subject,
+    message,
+    _subject: `New contact form submission from ${fname} ${lname}`
+  };
+
+  fetch(FORMSPREE_ENDPOINT, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(payload)
+  })
+  .then(response => {
+    if (response.ok) {
+      document.getElementById('fname').value = '';
+      document.getElementById('lname').value = '';
+      document.getElementById('femail').value = '';
+      document.getElementById('fsubject').value = '';
+      document.getElementById('fmessage').value = '';
+      showToast('success', 'Message Sent', 'Your message was delivered successfully.');
+    } else {
+      throw new Error('Failed to send');
+    }
+  })
+  .catch(error => {
+    console.error(error);
+    showToast('error', 'Send Failed', 'Unable to send message right now.');
+  });
 }
 
 // ===== SCROLL ANIMATIONS =====
