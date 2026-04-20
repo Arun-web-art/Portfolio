@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Arun Kumar R — Operations Leader</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-logo" href="#hero">Arun<span>.</span></a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#about" data-section="about">About</a></li>
+    <li><a href="#skills" data-section="skills">Skills</a></li>
+    <li><a href="#experience" data-section="experience">Experience</a></li>
+    <li><a href="#certifications" data-section="certifications">Certifications</a></li>
+    <li><a href="#contact" data-section="contact">Contact</a></li>
+  </ul>
+  <button class="hamburger" id="hamburger" onclick="toggleMenu()" aria-label="Open menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#about" onclick="closeMenu()">About</a>
+  <a href="#skills" onclick="closeMenu()">Skills</a>
+  <a href="#experience" onclick="closeMenu()">Experience</a>
+  <a href="#certifications" onclick="closeMenu()">Certifications</a>
+  <a href="#contact" onclick="closeMenu()">Contact</a>
+</div>
+
+<!-- SKILL MODAL -->
+<div class="modal-overlay" id="skillModal" onclick="closeModal(event)">
+  <div class="modal-box" role="dialog" aria-modal="true">
+    <button class="modal-close" onclick="closeSkillModal()" aria-label="Close">✕</button>
+    <div class="modal-icon" id="modalIcon"></div>
+    <h2 id="modalTitle"></h2>
+    <p id="modalDesc"></p>
+    <div class="modal-tags" id="modalTags"></div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast">
+  <span class="toast-icon" id="toastIcon"></span>
+  <div class="toast-text">
+    <div class="toast-title" id="toastTitle"></div>
+    <div class="toast-sub" id="toastSub"></div>
+  </div>
+</div>
+
+<!-- HERO -->
+<div class="hero-wrap" id="hero">
+  <div class="hero">
+    <div class="hero-text">
+      <div class="hero-eyebrow">Operations Professional</div>
+      <h1 class="hero-name">Arun<br/>Kumar <span>R</span></h1>
+      <p class="hero-title">Assistant Manager — Operations & Service Delivery</p>
+      <p class="hero-desc">
+        A results-driven BPO operations leader with 9+ years of experience scaling teams, optimizing SLAs, and delivering exceptional customer outcomes through data-driven strategies.
+      </p>
+      <div class="hero-cta-group">
+        <a href="#contact" class="btn-primary" onclick="scrollToContact()">
+          <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81 19.79 19.79 0 01.25 1.18 2 2 0 012.24 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.91 7.91a16 16 0 006.06 6.06l1.27-.58a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+          Get In Touch
+        </a>
+        <a href="#experience" class="btn-outline">
+          <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/></svg>
+          View Experience
+        </a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat"><div class="stat-num">9<span>+</span></div><div class="stat-label">Years Experience</div></div>
+        <div class="stat"><div class="stat-num">80<span>+</span></div><div class="stat-label">Team Members Led</div></div>
+        <div class="stat"><div class="stat-num">22<span>%</span></div><div class="stat-label">CSAT Improvement</div></div>
+      </div>
+    </div>
+    <div class="hero-image-wrap">
+      <div class="hero-image-frame">
+        <img src="/Users/arunkumarr/Downloads/arun-portfolio/a9c07b0e-53d6-4649-b534-4486f7640a71.jpg" alt="Arun Kumar R — Operations Leader"/>
+        <div class="location-badge">
+          <svg width="14" height="14" fill="var(--accent-rust)" viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+          Bengaluru, Karnataka
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="scroll-indicator">
+    <div class="scroll-line"></div>
+    Profile Pic
+  </div>
+</div>
+
+<!-- METRICS BAND -->
+<div class="metrics-band">
+  <div class="metrics-inner">
+    <div class="metric-item fade-up"><div class="metric-num">18%</div><div class="metric-label">Productivity Boost</div></div>
+    <div class="metric-item fade-up delay-1"><div class="metric-num">22%</div><div class="metric-label">CSAT Increase</div></div>
+    <div class="metric-item fade-up delay-2"><div class="metric-num">95%</div><div class="metric-label">SLA Compliance</div></div>
+    <div class="metric-item fade-up delay-3"><div class="metric-num">25%</div><div class="metric-label">FCR Improvement</div></div>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<div id="about" style="background:var(--warm-white);">
+  <div class="inner" style="max-width:1200px;margin:0 auto;padding:90px 60px;">
+    <div class="section-label">Who I Am</div>
+    <h2 class="section-title">Operations Leader &amp;<br/>Team Builder</h2>
+    <div class="section-divider"></div>
+    <div class="about-grid">
+      <div class="about-text">
+        <p>With over 9 years of deep-rooted experience in BPO and service delivery environments, I have consistently demonstrated the ability to transform operational challenges into measurable growth. My work is anchored in data, driven by people, and focused on outcomes.</p>
+        <p>At Intelliverse, I manage end-to-end operations for a high-volume customer service process, leading 50+ agents while maintaining alignment with client expectations and strategic growth goals. I thrive at the intersection of people leadership and analytical thinking.</p>
+        <p>Beyond operations, I bring a unique perspective from my background in front-end development — allowing me to build the dashboards, tools, and reports that power smart decision-making across teams.</p>
+      </div>
+      <div class="about-highlights">
+        <div class="highlight-card" onclick="scrollTo('skills')">
+          <h4>🎯 Strategic Execution</h4>
+          <p>Translating complex client requirements into streamlined operational plans with consistent SLA adherence and measurable delivery outcomes.</p>
+        </div>
+        <div class="highlight-card" onclick="scrollTo('skills')">
+          <h4>📊 Data-Driven Decisions</h4>
+          <p>Building real-time dashboards using Looker Studio, Power BI, Google Sheets, and Excel to drive proactive performance management.</p>
+        </div>
+        <div class="highlight-card" onclick="scrollTo('skills')">
+          <h4>👥 People Development</h4>
+          <p>Structured coaching, knowledge-sharing sessions, and performance frameworks that build high-performing, motivated teams.</p>
+        </div>
+        <div class="highlight-card" onclick="scrollTo('contact')">
+          <h4>🤝 Client Partnership</h4>
+          <p>Owning client communication and stakeholder relationships to ensure alignment, build trust, and support business expansion.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="section-label">What I Bring</div>
+  <h2 class="section-title">Core Competencies</h2>
+  <p class="section-subtitle">A blend of operational expertise, people leadership, and technical capability built over 9+ years in service delivery. Click any card to learn more.</p>
+  <div class="skills-grid">
+    <div class="skill-card" tabindex="0" onclick="openSkillModal('leadership')" onkeydown="if(event.key==='Enter')openSkillModal('leadership')">
+      <div class="skill-icon"><svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87m-4-12a4 4 0 010 7.75"/></svg></div>
+      <h3>Team Leadership</h3>
+      <div class="skill-tags">
+        <span class="tag">Workforce Scaling</span><span class="tag">Performance Coaching</span><span class="tag">Team Development</span><span class="tag">Onboarding</span>
+      </div>
+    </div>
+    <div class="skill-card" tabindex="0" onclick="openSkillModal('sla')" onkeydown="if(event.key==='Enter')openSkillModal('sla')">
+      <div class="skill-icon"><svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></div>
+      <h3>SLA &amp; KPI Management</h3>
+      <div class="skill-tags">
+        <span class="tag">SLA Compliance</span><span class="tag">AHT Optimization</span><span class="tag">CSAT</span><span class="tag">FCR</span>
+      </div>
+    </div>
+    <div class="skill-card" tabindex="0" onclick="openSkillModal('data')" onkeydown="if(event.key==='Enter')openSkillModal('data')">
+      <div class="skill-icon"><svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg></div>
+      <h3>Data &amp; Analytics</h3>
+      <div class="skill-tags">
+        <span class="tag">Google Sheets</span><span class="tag">Looker Studio</span><span class="tag">Excel</span><span class="tag">Power BI</span>
+      </div>
+    </div>
+    <div class="skill-card" tabindex="0" onclick="openSkillModal('process')" onkeydown="if(event.key==='Enter')openSkillModal('process')">
+      <div class="skill-icon"><svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg></div>
+      <h3>Process Improvement</h3>
+      <div class="skill-tags">
+        <span class="tag">SOP Development</span><span class="tag">Lean Six Sigma</span><span class="tag">QA Frameworks</span><span class="tag">Workflow Design</span>
+      </div>
+    </div>
+    <div class="skill-card" tabindex="0" onclick="openSkillModal('stakeholder')" onkeydown="if(event.key==='Enter')openSkillModal('stakeholder')">
+      <div class="skill-icon"><svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M17 8h2a2 2 0 012 2v6a2 2 0 01-2 2h-2v4l-4-4H9a2 2 0 01-2-2v-2m0-4H5a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v6a2 2 0 01-2 2H9l-4 4v-4"/></svg></div>
+      <h3>Stakeholder Management</h3>
+      <div class="skill-tags">
+        <span class="tag">Client Communication</span><span class="tag">Escalation Handling</span><span class="tag">Cross-functional</span><span class="tag">Relationship Building</span>
+      </div>
+    </div>
+    <div class="skill-card" tabindex="0" onclick="openSkillModal('tech')" onkeydown="if(event.key==='Enter')openSkillModal('tech')">
+      <div class="skill-icon"><svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></div>
+      <h3>Technical Skills</h3>
+      <div class="skill-tags">
+        <span class="tag">React.js</span><span class="tag">JavaScript</span><span class="tag">HTML/CSS</span><span class="tag">API Integration</span><span class="tag">Git</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<div id="experience" style="background:white;">
+  <div class="inner" style="max-width:1200px;margin:0 auto;padding:90px 60px;">
+    <div class="section-label">Career Journey</div>
+    <h2 class="section-title">Professional Experience</h2>
+    <div class="section-divider"></div>
+    <div class="timeline">
+      <div class="timeline-item">
+        <div class="timeline-meta">
+          <span class="timeline-date">Dec 2023 — Present</span>
+          <span class="timeline-company">Intelliverse, Bengaluru</span>
+        </div>
+        <div class="timeline-role">Assistant Manager — Operations</div>
+        <p class="timeline-desc">Leading end-to-end operations for a high-volume customer service process with a team of 50+ agents. Responsible for workforce scaling, client management, real-time performance monitoring, and operational excellence across all service delivery functions.</p>
+        <div class="achievement-pills">
+          <span class="pill pill-accent">↑ 18% Productivity</span>
+          <span class="pill pill-accent">↑ 22% CSAT</span>
+          <span class="pill">Real-time Dashboards</span>
+          <span class="pill">SOP Development</span>
+          <span class="pill">Client Communication</span>
+          <span class="pill">50+ Team Members</span>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-meta">
+          <span class="timeline-date">Jun 2021 — Aug 2025</span>
+          <span class="timeline-company">Orchestrate Mortgage and Title Solutions, LLC</span>
+        </div>
+        <div class="timeline-role">Team Leader — Customer Service (International Voice)</div>
+        <p class="timeline-desc">Led international voice support operations, consistently maintaining 95%+ SLA compliance. Drove significant improvements in First Contact Resolution through targeted training programs and structured performance interventions.</p>
+        <div class="achievement-pills">
+          <span class="pill pill-accent">95%+ SLA</span>
+          <span class="pill pill-accent">↑ 25% FCR</span>
+          <span class="pill">Performance Reviews</span>
+          <span class="pill">QA Collaboration</span>
+          <span class="pill">Agent Coaching</span>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-meta">
+          <span class="timeline-date">Jul 2017 — Jun 2021</span>
+          <span class="timeline-company">Orchestrate Mortgage and Title Solutions, LLC</span>
+        </div>
+        <div class="timeline-role">Team Supervisor</div>
+        <p class="timeline-desc">Managed daily operational activities, handled process-related escalations, and supported leadership in driving team performance and engagement. Improved issue resolution efficiency through structured escalation handling protocols.</p>
+        <div class="achievement-pills">
+          <span class="pill pill-accent">↑ 20% Resolution Efficiency</span>
+          <span class="pill">Process Documentation</span>
+          <span class="pill">Knowledge Sharing</span>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-meta">
+          <span class="timeline-date">Sep 2015 — Jun 2017</span>
+          <span class="timeline-company">BPO Environment</span>
+        </div>
+        <div class="timeline-role">Customer Service Representative — International Voice</div>
+        <p class="timeline-desc">Delivered high-quality customer support in a fast-paced international process. Consistently met and exceeded performance and quality benchmarks, building the foundation for a progressive leadership career.</p>
+        <div class="achievement-pills">
+          <span class="pill">International Voice</span>
+          <span class="pill">Quality Benchmarks</span>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-meta">
+          <span class="timeline-date">Feb 2022 — Apr 2024</span>
+          <span class="timeline-company">Freelance</span>
+        </div>
+        <div class="timeline-role">Front-End Developer</div>
+        <p class="timeline-desc">Delivered 15+ responsive websites using React.js, JavaScript, HTML, and CSS. Improved website performance by up to 40% through optimization techniques, managing end-to-end project delivery from planning to deployment.</p>
+        <div class="achievement-pills">
+          <span class="pill pill-accent">15+ Websites</span>
+          <span class="pill pill-accent">↑ 40% Performance</span>
+          <span class="pill">React.js</span>
+          <span class="pill">End-to-end Delivery</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CERTIFICATIONS -->
+<section id="certifications">
+  <div class="section-label">Credentials</div>
+  <h2 class="section-title">Certifications &amp; Education</h2>
+  <p class="section-subtitle">Continuous learning in AI, data science, and process excellence to stay ahead in a dynamic operations landscape.</p>
+  <div class="certs-grid">
+    <div class="cert-card">
+      <div class="cert-icon"><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg></div>
+      <div><h4>Prompt Engineering</h4><p>BE10X Certification</p></div>
+    </div>
+    <div class="cert-card">
+      <div class="cert-icon"><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89L17 22l-5-3-5 3 1.523-9.11"/></svg></div>
+      <div><h4>Lean Six Sigma White Belt</h4><p>Process Excellence</p></div>
+    </div>
+    <div class="cert-card">
+      <div class="cert-icon"><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path d="M21 16V8a2 2 0 00-1-1.73l-7-4a2 2 0 00-2 0l-7 4A2 2 0 003 8v8a2 2 0 001 1.73l7 4a2 2 0 002 0l7-4A2 2 0 0021 16z"/></svg></div>
+      <div><h4>Data Science Certification</h4><p>IIT Rookie Online Program</p></div>
+    </div>
+    <div class="cert-card">
+      <div class="cert-icon"><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></div>
+      <div><h4>AI Tools Workshop</h4><p>Applied AI Certification</p></div>
+    </div>
+  </div>
+  <div style="margin-top:60px;">
+    <div class="section-label" style="margin-bottom:20px;">Education</div>
+    <div class="skills-grid">
+      <div class="skill-card" style="border-left:3px solid var(--accent-gold); cursor:default;">
+        <h3 style="margin-bottom:6px;">Diploma in Computer Science</h3>
+        <p style="font-size:0.88rem;color:var(--text-muted);font-weight:300;">Impact College of Engineering &amp; Applied Sciences, Bengaluru</p>
+      </div>
+      <div class="skill-card" style="border-left:3px solid var(--accent-slate); cursor:default;">
+        <h3 style="margin-bottom:6px;">Pre-University Course (PUC)</h3>
+        <p style="font-size:0.88rem;color:var(--text-muted);font-weight:300;">Board of Open Schooling, Uttar Pradesh</p>
+      </div>
+      <div class="skill-card" style="border-left:3px solid var(--accent-rust); cursor:default;">
+        <h3 style="margin-bottom:6px;">SSLC</h3>
+        <p style="font-size:0.88rem;color:var(--text-muted);font-weight:300;">Vidya Vahini School, Bengaluru</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<div id="contact" style="background:var(--charcoal);">
+  <div class="inner" style="max-width:1200px;margin:0 auto;padding:90px 60px;">
+    <div class="section-label" style="color:var(--accent-gold);">
+      Let's Connect
+      <span style="flex:1;height:1px;background:rgba(255,255,255,0.15);display:block;"></span>
+    </div>
+    <h2 class="section-title" style="color:white;">Open to Opportunities &amp;<br/>Conversations</h2>
+    <p class="section-subtitle" style="color:rgba(255,255,255,0.5);">Whether you're looking for an operations leader, exploring a partnership, or just want to talk strategy — I'd love to hear from you.</p>
+    <div class="contact-grid">
+      <!-- Contact Info -->
+      <div>
+        <a class="contact-item" href="tel:+918050241167" style="text-decoration:none;display:flex;">
+          <div class="contact-icon">
+            <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81 19.79 19.79 0 01.25 1.18 2 2 0 012.24 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.91 7.91a16 16 0 006.06 6.06l1.27-.58a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+          </div>
+          <div><h4>Phone</h4><p>+91 85500 70050</p></div>
+        </a>
+        <a class="contact-item" href="mailto:Aaron.rotvic@gmail.com" style="text-decoration:none;display:flex;">
+          <div class="contact-icon">
+            <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          </div>
+          <div><h4>Email</h4><p>Aaron.rotvic@gmail.com</p></div>
+        </a>
+        <a class="contact-item" href="https://www.linkedin.com/in/arun-kumar-r-0b9944156" target="_blank" rel="noopener noreferrer" style="text-decoration:none;display:flex;">
+          <div class="contact-icon">
+            <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg>
+          </div>
+          <div><h4>LinkedIn</h4><span style="color:white;font-size:0.95rem;">linkedin.com/in/arun-kumar-r</span></div>
+        </a>
+        <div class="contact-item">
+          <div class="contact-icon">
+            <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+          </div>
+          <div><h4>Location</h4><p>Bengaluru, Karnataka, India</p></div>
+        </div>
+      </div>
+
+      <!-- Contact Form -->
+      <div class="contact-form-box">
+        <h3>Send a Message</h3>
+        <p>Fill in the form below and your default mail app will open with everything pre-filled — ready to send.</p>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="fname">First Name</label>
+            <input type="text" id="fname" placeholder="John" />
+          </div>
+          <div class="form-group">
+            <label for="lname">Last Name</label>
+            <input type="text" id="lname" placeholder="Doe" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="femail">Your Email</label>
+          <input type="email" id="femail" placeholder="john@company.com" />
+        </div>
+        <div class="form-group">
+          <label for="fsubject">Subject</label>
+          <input type="text" id="fsubject" placeholder="Opportunity to Collaborate" />
+        </div>
+        <div class="form-group">
+          <label for="fmessage">Message</label>
+          <textarea id="fmessage" placeholder="Hi Arun, I came across your profile and would love to connect..."></textarea>
+        </div>
+        <button class="btn-gold" onclick="sendEmail()">
+          <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+          Open in Mail App
+        </button>
+        <p class="form-note">This will open your default email app. You can also email directly at <a href="mailto:Aaron.rotvic@gmail.com">Aaron.rotvic@gmail.com</a></p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Arun<span>.</span></div>
+  <p>© 2025 Arun Kumar R · Operations Leader · Bengaluru, India</p>
+  <div class="footer-links">
+    <a href="mailto:Aaron.rotvic@gmail.com">Email</a>
+    <a href="https://www.linkedin.com/in/arun-kumar-r-0b9944156" target="_blank" rel="noopener">LinkedIn</a>
+    <a href="tel:+918050241167">Call</a>
+    <a href="#hero">Top ↑</a>
+  </div>
+</footer>
+
+<script src="js/script.js"></script>
+</body>
+</html>
